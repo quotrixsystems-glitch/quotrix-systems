@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quotrix Systems | Practical AI Suite for SA SMEs, Students, Artists &amp; Communities</title>
+  <meta name="description" content="Quotrix Systems (@quotrixsystems) builds practical AI tools for South African trade SMEs, students &amp; job seekers, musicians &amp; artists, and stokvels &amp; communities." />
+  <meta name="google-site-verification" content="xsuGqyH8h1UYfOEKyYrXBMK28Cdpy4WCX6wuzfeQ7-k" />
+  <link rel="canonical" href="https://quotrix-systems.netlify.app/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090D16;
+      color: #F9FAFB;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .solar-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), transparent 65%);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 158, 11, 0.5);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-target-active {
+        display: block !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#090D16] text-gray-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <div class="no-print pointer-events-none fixed inset-x-0 top-0 h-[420px] solar-glow z-0"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="no-print sticky top-0 z-40 border-b border-white/10 bg-[#090D16]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Mark -->
+      <a href="#top" data-switch-hub="sme" class="hub-jump flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-500/10 text-amber-400 shadow-lg shadow-amber-500/10">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="text-base font-bold tracking-tight text-white">Quotrix Systems</div>
+          <div class="text-xs font-medium text-amber-400/90">@quotrixsystems · SA AI Studio</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden items-center gap-5 text-sm font-medium text-slate-300 lg:flex" aria-label="Primary">
+        <button type="button" data-switch-hub="sme" class="hub-jump transition hover:text-amber-400">Trade SMEs</button>
+        <button type="button" data-switch-hub="cv" class="hub-jump transition hover:text-amber-400">60s CV Builder</button>
+        <button type="button" data-switch-hub="artist" class="hub-jump transition hover:text-amber-400">Artist AI Kit</button>
+        <button type="button" data-switch-hub="community" class="hub-jump transition hover:text-amber-400">Stokvels &amp; Communities</button>
+      </nav>
+
+      <!-- Header CTA + Mobile Menu -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="https://wa.me/27839427274"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20 sm:inline-flex"
+        >
+          WhatsApp QS
+        </a>
+        <a href="#audit-form" data-switch-hub="sme" class="hub-jump hidden rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-md shadow-amber-500/20 transition hover:bg-amber-400 sm:inline-flex sm:text-sm">
+          Free Audit
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-[#111827] p-2.5 text-slate-200 transition hover:border-amber-400/40 hover:text-amber-400 lg:hidden"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#111827] px-4 py-4 lg:hidden">
+      <div class="flex flex-col space-y-2">
+        <button type="button" data-switch-hub="sme" class="mobile-hub-btn rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-white hover:bg-white/5">1. Trade &amp; Service SMEs (Quote Pipeline)</button>
+        <button type="button" data-switch-hub="cv" class="mobile-hub-btn rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-amber-300 hover:bg-white/5">2. Students &amp; Job Seekers (60s SA CV Builder)</button>
+        <button type="button" data-switch-hub="artist" class="mobile-hub-btn rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-amber-300 hover:bg-white/5">3. Musicians &amp; Artists (EPK &amp; Gig Pitch Kit)</button>
+        <button type="button" data-switch-hub="community" class="mobile-hub-btn rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-slate-200 hover:bg-white/5">4. Communities &amp; Stokvels (Admin Tracker)</button>
+      </div>
+    </div>
+
+    <!-- Unified Audience Switcher Bar -->
+    <div class="border-t border-white/10 bg-[#0B101B]/95">
+      <div class="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-8 custom-scroll">
+        <span class="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">QS Suite:</span>
+        <button
+          type="button"
+          data-hub="sme"
+          class="hub-tab-btn shrink-0 rounded-xl bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition"
+        >
+          ⚡ Trade &amp; Service SMEs
+        </button>
+        <button
+          type="button"
+          data-hub="cv"
+          class="hub-tab-btn shrink-0 rounded-xl border border-white/15 bg-[#111827] px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300"
+        >
+          🎓 60s SA CV &amp; Cover Letter
+        </button>
+        <button
+          type="button"
+          data-hub="artist"
+          class="hub-tab-btn shrink-0 rounded-xl border border-white/15 bg-[#111827] px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300"
+        >
+          🎵 SA Artist EPK &amp; Gig Kit
+        </button>
+        <button
+          type="button"
+          data-hub="community"
+          class="hub-tab-btn shrink-0 rounded-xl border border-white/15 bg-[#111827] px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300"
+        >
+          🤝 Stokvels &amp; Communities
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- =======================================================================
+         VIEW 1: TRADE & SERVICE SMEs (DEFAULT)
+    ======================================================================= -->
+    <div id="hub-view-sme" class="hub-view">
+      <!-- Hero Section -->
+      <section class="bg-grid-pattern border-b border-white/10 py-14 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div class="lg:col-span-7">
+              <div class="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-amber-300">
+                <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+                SOUTH AFRICAN TRADE &amp; SERVICE SME AUTOMATION · @QUOTRIXSYSTEMS
+              </div>
+
+              <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+                Turn Messy Quote Emails Into <span class="text-amber-400">Organized Leads &amp; Draft Replies</span> in 15 Seconds.
+              </h1>
+
+              <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                Quotrix Systems builds practical AI and workflow automations for South African solar &amp; electrical installers, plumbing &amp; gas contractors, HVAC teams, and maintenance businesses—plus instant AI tools for students, artists, and local communities.
+              </p>
+
+              <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+                <a href="#workflow" class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:bg-amber-400 sm:text-base">
+                  <span>Try Interactive Demo</span>
+                  <span>→</span>
+                </a>
+                <a
+                  href="https://youtu.be/l1TjS7npQWY"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 px-5 py-3.5 text-sm font-semibold text-amber-300 transition hover:bg-amber-500/20 sm:text-base"
+                >
+                  <span>▶ Watch 60s Video</span>
+                </a>
+                <a href="#audit-form" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#111827] px-5 py-3.5 text-sm font-semibold text-white transition hover:border-amber-400/50 hover:bg-white/5 sm:text-base">
+                  <span>Request Inbox Audit</span>
+                </a>
+              </div>
+
+              <!-- Quick Ecosystem Cards inside Hero -->
+              <div class="mt-8 grid grid-cols-1 gap-3 border-t border-white/10 pt-6 sm:grid-cols-3">
+                <button type="button" data-switch-hub="cv" class="hub-jump rounded-xl border border-white/10 bg-[#111827]/90 p-3 text-left transition hover:border-amber-400/50">
+                  <div class="text-xs font-bold text-amber-400">Students &amp; Job Seekers →</div>
+                  <div class="mt-0.5 text-xs text-slate-300">60s SA CV &amp; Cover Letter Builder</div>
+                </button>
+                <button type="button" data-switch-hub="artist" class="hub-jump rounded-xl border border-white/10 bg-[#111827]/90 p-3 text-left transition hover:border-amber-400/50">
+                  <div class="text-xs font-bold text-amber-400">Musicians &amp; Artists →</div>
+                  <div class="mt-0.5 text-xs text-slate-300">EPK Bio, Gig Pitch &amp; Rollout Kit</div>
+                </button>
+                <button type="button" data-switch-hub="community" class="hub-jump rounded-xl border border-white/10 bg-[#111827]/90 p-3 text-left transition hover:border-amber-400/50">
+                  <div class="text-xs font-bold text-amber-400">Stokvels &amp; Communities →</div>
+                  <div class="mt-0.5 text-xs text-slate-300">Contribution &amp; Admin Assistant</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Right Column: Sample Live Capture -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl border border-white/10 bg-[#111827]/95 p-5 shadow-2xl sm:p-6">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                  <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Sample Live Capture</span>
+                    <h2 class="mt-0.5 text-lg font-bold text-white">Sipho Ndlovu · Weltevreden Park</h2>
+                  </div>
+                  <span class="rounded-full border border-amber-400/30 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300">
+                    Urgent Lead
+                  </span>
+                </div>
+
+                <dl class="mt-4 space-y-3 text-sm">
+                  <div class="flex items-start justify-between gap-4 rounded-xl border border-white/5 bg-[#090D16]/80 px-3.5 py-2.5">
+                    <dt class="text-slate-400">Company</dt>
+                    <dd class="font-semibold text-white text-right">Ndlovu Logistics</dd>
+                  </div>
+                  <div class="flex items-start justify-between gap-4 rounded-xl border border-white/5 bg-[#090D16]/80 px-3.5 py-2.5">
+                    <dt class="text-slate-400">Phone &amp; Suburb</dt>
+                    <dd class="font-semibold text-white text-right">072 481 9304 · Roodepoort</dd>
+                  </div>
+                  <div class="flex items-start justify-between gap-4 rounded-xl border border-white/5 bg-[#090D16]/80 px-3.5 py-2.5">
+                    <dt class="text-slate-400">Job Scope</dt>
+                    <dd class="font-semibold text-amber-300 text-right">8kW Hybrid + 10kWh Battery + 12 Panels</dd>
+                  </div>
+                </dl>
+
+                <div class="mt-4 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3.5 text-xs leading-relaxed text-emerald-200">
+                  <span class="font-bold text-emerald-300">Gmail Draft Ready:</span> Personalized site-assessment reply generated in your Drafts folder for one-click review before sending.
+                </div>
+
+                <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+                  <span>Pipeline: Gmail → AI JSON → Sheets → Draft</span>
+                  <a href="#workflow" class="font-semibold text-amber-400 hover:underline">Inspect steps →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 4-Step Workflow Showcase -->
+      <section id="workflow" class="border-b border-white/10 py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div class="max-w-2xl">
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Interactive Pipeline Walkthrough</span>
+              <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+                How One Quote Email Becomes a Ready-to-Close Lead
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Click any step below—or switch trade scenarios across solar &amp; electrical, plumbing &amp; trades, and HVAC &amp; maintenance—to see how Quotrix Systems structures quote emails into clean CRM columns and instant Gmail drafts.
+              </p>
+            </div>
+
+            <!-- Industry Scenario Switcher -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="mr-1 text-xs font-medium text-slate-400">Trade Scenario:</span>
+              <button type="button" data-scenario="solar" class="scenario-btn rounded-xl border border-amber-400 bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition sm:text-sm">Solar &amp; Electrical</button>
+              <button type="button" data-scenario="plumbing" class="scenario-btn rounded-xl border border-white/15 bg-[#111827] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300 sm:text-sm">Plumbing &amp; Trades</button>
+              <button type="button" data-scenario="hvac" class="scenario-btn rounded-xl border border-white/15 bg-[#111827] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300 sm:text-sm">HVAC &amp; Maintenance</button>
+            </div>
+          </div>
+
+          <!-- 4-Step Selector Tabs -->
+          <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" role="tablist">
+            <button type="button" role="tab" aria-selected="true" data-step="1" class="workflow-step-btn group flex items-center gap-3.5 rounded-2xl border border-amber-400/70 bg-amber-500/10 p-4 text-left transition">
+              <span class="step-badge flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-sm font-extrabold text-slate-950">01</span>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-amber-300">Step 1</div>
+                <div class="text-sm font-bold text-white">Incoming Email</div>
+              </div>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-step="2" class="workflow-step-btn group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#111827] p-4 text-left transition hover:border-white/25">
+              <span class="step-badge flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sm font-extrabold text-slate-200">02</span>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2</div>
+                <div class="text-sm font-bold text-white">AI JSON Extraction</div>
+              </div>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-step="3" class="workflow-step-btn group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#111827] p-4 text-left transition hover:border-white/25">
+              <span class="step-badge flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sm font-extrabold text-slate-200">03</span>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 3</div>
+                <div class="text-sm font-bold text-white">Clean Google Sheets CRM</div>
+              </div>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-step="4" class="workflow-step-btn group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#111827] p-4 text-left transition hover:border-white/25">
+              <span class="step-badge flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sm font-extrabold text-slate-200">04</span>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 4</div>
+                <div class="text-sm font-bold text-white">Drafted Gmail Reply</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Interactive Stage Viewer -->
+          <div class="mt-6 rounded-2xl border border-white/10 bg-[#111827] p-5 shadow-xl sm:p-7">
+            <div class="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-center">
+              <div>
+                <div id="stage-kicker" class="text-xs font-bold uppercase tracking-wider text-amber-400">Stage 01 · Incoming Quote Email</div>
+                <h3 id="stage-title" class="mt-1 text-xl font-bold text-white sm:text-2xl">Customer Sends an Unstructured Quote Request</h3>
+                <p id="stage-desc" class="mt-1 text-sm text-slate-300">Details like contact numbers, suburbs, inverter sizes, and urgency arrive in everyday email wording.</p>
+              </div>
+              <div class="flex items-center gap-2 self-start sm:self-center">
+                <button id="prev-step-btn" type="button" class="rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300">← Prev</button>
+                <button id="next-step-btn" type="button" class="rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-400">Next Step →</button>
+              </div>
+            </div>
+            <div id="stage-content" class="mt-6"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Setup Packages Section -->
+      <section id="packages" class="border-b border-white/10 bg-[#0B101B] py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-2xl text-center">
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Transparent SME Setup Packages</span>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Start With a Focused Lead Pipeline, Scale as You Grow
+            </h2>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <!-- Tier 1 -->
+            <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#111827] p-6 sm:p-7">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Starter Pipeline</div>
+                <h3 class="mt-2 text-xl font-bold text-white">Email-to-Sheets Lead Capture</h3>
+                <div class="mt-4 border-y border-white/10 py-4">
+                  <div class="text-2xl font-extrabold text-white">R2,450 <span class="text-xs font-medium text-slate-400">once-off setup</span></div>
+                  <div class="mt-1 text-xs text-slate-400">Optional R450/mo hosting &amp; monitoring</div>
+                </div>
+                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                  <li class="flex items-start gap-2.5"><span class="font-bold text-amber-400">✓</span><span>Gmail inbox trigger for quote inquiries</span></li>
+                  <li class="flex items-start gap-2.5"><span class="font-bold text-amber-400">✓</span><span>AI extraction of name, phone, suburb &amp; specs</span></li>
+                  <li class="flex items-start gap-2.5"><span class="font-bold text-amber-400">✓</span><span>Clean Google Sheets CRM layout</span></li>
+                </ul>
+              </div>
+              <button type="button" data-package="Starter Pipeline — Email-to-Sheets Lead Capture (R2,450)" class="select-pkg-btn mt-7 w-full rounded-xl border border-white/15 bg-[#090D16] px-4 py-3 text-sm font-semibold text-white transition hover:border-amber-400 hover:text-amber-300">
+                Choose Starter Pipeline
+              </button>
+            </div>
+
+            <!-- Tier 2 -->
+            <div class="relative flex flex-col justify-between rounded-2xl border-2 border-amber-400 bg-[#111827] p-6 shadow-2xl shadow-amber-500/10 sm:p-7">
+              <div class="absolute -top-3.5 right-6 rounded-full bg-amber-500 px-3 py-0.5 text-xs font-extrabold uppercase tracking-wide text-slate-950">Most Popular</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Growth Pipeline</div>
+                <h3 class="mt-2 text-xl font-bold text-white">Leads + Smart Gmail Draft Replies</h3>
+                <div class="mt-4 border-y border-white/10 py-4">
+                  <div class="text-2xl font-extrabold text-white">R4,200 <span class="text-xs font-medium text-slate-400">once-off setup</span></div>
+                  <div class="mt-1 text-xs text-amber-300/90">Includes 14-day post-launch tuning &amp; support</div>
+                </div>
+                <ul class="mt-5 space-y-2.5 text-sm text-slate-200">
+                  <li class="flex items-start gap-2.5"><span class="font-bold text-amber-400">✓</span><span>Everything in Starter Pipeline</span></li>
+                  <li class="flex items-start gap-2.5"><span class="font-bold text-amber-400">✓</span><span>Urgency tagging &amp; trade classification</span></li>
+                  <li class="flex items-start gap-2.5"><span class="font-bold text-amber-400">✓</span><span>Personalized Gmail Draft replies in your brand voice</span></li>
+                </ul>
+              </div>
+              <button type="button" data-package="Growth Pipeline — Leads + Smart Gmail Draft Replies (R4,200)" class="select-pkg-btn mt-7 w-full rounded-xl bg-amber-500 px-4 py-3 text-sm font-bold text-slate-950 shadow-md shadow-amber-500/20 transition hover:bg-amber-400">
+                Book Growth Pipeline
+              </button>
+            </div>
+
+            <!-- Tier 3 -->
+            <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#111827] p-6 sm:p-7">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Multi-Crew &amp; Custom</div>
+                <h3 class="mt-2 text-xl font-bold text-white">Custom Quote &amp; Dispatch Ops</h3>
+                <div class="mt-4 border-y border-white/10 py-4">
+                  <div class="text-2xl font-extrabold text-white">Custom Quote</div>
+                  <div class="mt-1 text-xs text-slate-400">Scoped after a 10-minute workflow audit</div>
+                </div>
+                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                  <li class="flex items-start gap-2.5"><span class="font-bold text-amber-400">✓</span><span>Multi-inbox or web-form quote capture</span></li>
+                  <li class="flex items-start gap-2.5"><span class="font-bold text-amber-400">✓</span><span>Suburb/region routing &amp; priority alerts</span></li>
+                  <li class="flex items-start gap-2.5"><span class="font-bold text-amber-400">✓</span><span>Priority support for your operations team</span></li>
+                </ul>
+              </div>
+              <button type="button" data-package="Custom Quote & Dispatch Ops (Custom Scope)" class="select-pkg-btn mt-7 w-full rounded-xl border border-white/15 bg-[#090D16] px-4 py-3 text-sm font-semibold text-white transition hover:border-amber-400 hover:text-amber-300">
+                Request Custom Scope
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SME Audit Form -->
+      <section id="audit-form" class="py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div class="lg:col-span-5">
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Start With a Quick Audit</span>
+              <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                Want This Running on Your Quote Inbox?
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                Submitting routes your request directly to <span class="font-semibold text-amber-300">quotrixsystems@gmail.com</span> or connect directly on WhatsApp (<span class="font-semibold text-white">+27 83 942 7274</span>).
+              </p>
+
+              <div class="mt-6 space-y-4 rounded-2xl border border-white/10 bg-[#111827] p-5 text-sm">
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Direct Agency Inbox</div>
+                  <div class="mt-1 flex items-center justify-between gap-2">
+                    <a href="mailto:quotrixsystems@gmail.com" class="font-semibold text-amber-400 hover:underline">quotrixsystems@gmail.com</a>
+                    <button id="copy-email-btn" type="button" class="rounded-lg border border-white/10 bg-[#090D16] px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-amber-400/50">Copy</button>
+                  </div>
+                </div>
+                <div class="border-t border-white/10 pt-4">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Phone &amp; WhatsApp Business</div>
+                  <div class="mt-1 flex items-center justify-between gap-2">
+                    <a href="tel:+27839427274" class="font-semibold text-white hover:text-amber-400">+27 83 942 7274</a>
+                    <a href="https://wa.me/27839427274" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20">WhatsApp</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl border border-white/10 bg-[#111827] p-6 shadow-xl sm:p-8">
+                <form id="inquiry-form" novalidate class="space-y-5">
+                  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label for="full-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Your Name *</label>
+                      <input id="full-name" type="text" required placeholder="e.g. Sipho Ndlovu" class="mt-2 w-full rounded-xl border border-white/15 bg-[#090D16] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label for="company-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Business / Trade Name *</label>
+                      <input id="company-name" type="text" required placeholder="e.g. Highveld Plumbing & Solar" class="mt-2 w-full rounded-xl border border-white/15 bg-[#090D16] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label for="reply-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Your Email *</label>
+                      <input id="reply-email" type="email" required placeholder="you@yourcompany.co.za" class="mt-2 w-full rounded-xl border border-white/15 bg-[#090D16] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label for="phone-suburb" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Phone &amp; Suburb / City</label>
+                      <input id="phone-suburb" type="text" placeholder="e.g. 072 481 9304 · Roodepoort" class="mt-2 w-full rounded-xl border border-white/15 bg-[#090D16] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label for="trade-type" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Industry / Trade</label>
+                      <select id="trade-type" class="mt-2 w-full rounded-xl border border-white/15 bg-[#090D16] px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none">
+                        <option value="Solar & Electrical Installation">Solar &amp; Electrical Installation</option>
+                        <option value="Plumbing, Gas & Drainage">Plumbing, Gas &amp; Drainage</option>
+                        <option value="HVAC & Air-Conditioning">HVAC &amp; Air-Conditioning</option>
+                        <option value="Home & Commercial Maintenance">Home &amp; Commercial Maintenance</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="selected-package" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Preferred Package</label>
+                      <select id="selected-package" class="mt-2 w-full rounded-xl border border-white/15 bg-[#090D16] px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none">
+                        <option value="Growth Pipeline — Leads + Smart Gmail Draft Replies (R4,200)">Growth Pipeline — Leads + Smart Gmail Draft Replies (R4,200)</option>
+                        <option value="Starter Pipeline — Email-to-Sheets Lead Capture (R2,450)">Starter Pipeline — Email-to-Sheets Lead Capture (R2,450)</option>
+                        <option value="Custom Quote & Dispatch Ops (Custom Scope)">Custom Quote &amp; Dispatch Ops (Custom Scope)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="quote-details" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">What Quote Details Do You Want Extracted? *</label>
+                    <textarea id="quote-details" rows="3" required placeholder="e.g. We receive 15–30 quote emails a week across Gauteng and want clean rows in Google Sheets + Gmail draft replies." class="mt-2 w-full rounded-xl border border-white/15 bg-[#090D16] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+                  </div>
+
+                  <div id="form-feedback" class="hidden rounded-xl border p-4 text-sm"></div>
+
+                  <button type="submit" class="inline-flex items-center justify-center rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400">
+                    Send Audit Request to Quotrix
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================================
+         VIEW 2: 60-SECOND SA CV & COVER LETTER BUILDER
+    ======================================================================= -->
+    <div id="hub-view-cv" class="hub-view hidden">
+      <section class="no-print bg-grid-pattern border-b border-white/10 py-10 sm:py-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-300">
+              <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+              BUILT FOR SA STUDENTS, TVET GRADUATES &amp; JOB SEEKERS
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Build a Job-Ready South African <span class="text-amber-400">CV &amp; Cover Letter</span> in 60 Seconds.
+            </h1>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Enter your education, skills, and target role below. Quotrix Systems AI structures an ATS-friendly South African CV and writes a custom cover letter—ready to copy, print, or save as PDF.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-10 sm:py-14">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <!-- Left Input Form -->
+            <div class="no-print lg:col-span-5">
+              <div class="rounded-2xl border border-white/10 bg-[#111827] p-5 shadow-xl sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                  <div>
+                    <h2 class="text-lg font-bold text-white">1. Your Details</h2>
+                    <p class="text-xs text-slate-400">Fill in what you have—or load a sample profile.</p>
+                  </div>
+                  <button id="fill-sample-btn" type="button" class="rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20">
+                    Load Sample Profile
+                  </button>
+                </div>
+
+                <form id="cv-builder-form" class="mt-5 space-y-4">
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label for="applicant-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Full Name *</label>
+                      <input id="applicant-name" type="text" required placeholder="e.g. Thabo Mokoena" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label for="applicant-city" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">City &amp; Province *</label>
+                      <input id="applicant-city" type="text" required placeholder="e.g. Pretoria, Gauteng" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label for="applicant-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Phone / WhatsApp *</label>
+                      <input id="applicant-phone" type="text" required placeholder="e.g. 072 555 8190" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label for="applicant-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Email Address *</label>
+                      <input id="applicant-email" type="email" required placeholder="e.g. thabo.m@gmail.com" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label for="target-role" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Target Job Title *</label>
+                      <input id="target-role" type="text" required placeholder="e.g. Junior Solar Technician" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label for="career-stage" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Career Stage</label>
+                      <select id="career-stage" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none">
+                        <option value="University / TVET Student or Graduate">University / TVET Graduate</option>
+                        <option value="Matric / Entry-Level Job Seeker">Matric / Entry-Level</option>
+                        <option value="Experienced Professional (2+ Years)">Experienced (2+ Years)</option>
+                        <option value="Internship / Learnership Applicant">Internship / Learnership</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="education-details" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Education &amp; Qualifications *</label>
+                    <textarea id="education-details" rows="2" required placeholder="e.g. N6 Electrical Engineering — Tshwane North TVET College (2025); Matric (2022)" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+                  </div>
+
+                  <div>
+                    <label for="experience-details" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Experience, Volunteer Work or Practicals</label>
+                    <textarea id="experience-details" rows="2" placeholder="e.g. 6-month workshop practicals assisting with inverter wiring and fault finding." class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+                  </div>
+
+                  <div>
+                    <label for="skills-details" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Key Skills &amp; Extras *</label>
+                    <input id="skills-details" type="text" required placeholder="e.g. Solar & AC/DC Wiring, MS Excel, Code 8 Driver's Licence, English & Sepedi" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                  </div>
+
+                  <div>
+                    <label for="job-advert" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Company / Job Advert Context (Optional)</label>
+                    <input id="job-advert" type="text" placeholder="e.g. Applying to a Gauteng solar company for an assistant role" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                  </div>
+
+                  <div id="builder-status" class="hidden rounded-xl border p-3.5 text-xs sm:text-sm"></div>
+
+                  <button id="generate-btn" type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:bg-amber-400 disabled:opacity-60">
+                    <span id="generate-btn-text">Generate SA CV &amp; Cover Letter</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right Document Output -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111827] p-4">
+                <div class="flex items-center gap-2">
+                  <button type="button" data-doc-tab="cv" class="doc-tab-btn rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition sm:text-sm">South African CV</button>
+                  <button type="button" data-doc-tab="cover" class="doc-tab-btn rounded-xl border border-white/15 bg-[#090D16] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 sm:text-sm">Cover Letter</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="copy-doc-btn" type="button" class="rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300">Copy Text</button>
+                  <button id="print-doc-btn" type="button" class="rounded-xl border border-emerald-500/35 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25">Print / Save PDF</button>
+                </div>
+              </div>
+
+              <div id="printable-cv-document" class="rounded-2xl border border-white/15 bg-white p-6 text-slate-900 shadow-2xl sm:p-10">
+                <div id="cv-output-view">
+                  <div class="border-b-2 border-slate-900 pb-4">
+                    <h2 id="out-name" class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">THABO MOKOENA</h2>
+                    <p id="out-role-headline" class="mt-1 text-sm font-semibold text-amber-700">Junior Solar &amp; Electrical Technician</p>
+                    <p id="out-contact-line" class="mt-2 text-xs text-slate-600 sm:text-sm">Pretoria, Gauteng · 072 555 8190 · thabo.m@gmail.com</p>
+                  </div>
+                  <div class="mt-5">
+                    <h3 class="border-b border-slate-200 pb-1 text-xs font-extrabold uppercase tracking-widest text-slate-900">Professional Profile</h3>
+                    <p id="out-summary" class="mt-2 text-sm leading-relaxed text-slate-700">
+                      Detail-oriented N6 Electrical Engineering graduate with hands-on workshop practicals in AC/DC wiring, inverter installation support, and fault finding. Known for strong safety awareness, punctuality, and clear customer communication.
+                    </p>
+                  </div>
+                  <div class="mt-5">
+                    <h3 class="border-b border-slate-200 pb-1 text-xs font-extrabold uppercase tracking-widest text-slate-900">Core Skills &amp; Competencies</h3>
+                    <ul id="out-skills-list" class="mt-2 grid grid-cols-1 gap-1.5 text-sm text-slate-700 sm:grid-cols-2">
+                      <li>• Basic Solar &amp; AC/DC Wiring</li>
+                      <li>• Workshop Safety &amp; Fault Finding</li>
+                      <li>• Customer Service &amp; Teamwork</li>
+                      <li>• MS Excel &amp; Job Sheet Reporting</li>
+                      <li>• Code 8 Driver's Licence</li>
+                      <li>• Languages: English &amp; Sepedi</li>
+                    </ul>
+                  </div>
+                  <div class="mt-5">
+                    <h3 class="border-b border-slate-200 pb-1 text-xs font-extrabold uppercase tracking-widest text-slate-900">Practical &amp; Work Experience</h3>
+                    <div id="out-experience-block" class="mt-2 space-y-3 text-sm leading-relaxed text-slate-700">
+                      <div>
+                        <div class="font-bold text-slate-900">Electrical &amp; Solar Workshop Practicals (6 Months)</div>
+                        <ul class="mt-1 list-disc space-y-1 pl-5">
+                          <li>Assisted senior technicians with residential inverter mounting, DC cable management, and basic continuity testing.</li>
+                          <li>Maintained accurate daily tool checklists and site material inventories.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-5">
+                    <h3 class="border-b border-slate-200 pb-1 text-xs font-extrabold uppercase tracking-widest text-slate-900">Education &amp; Qualifications</h3>
+                    <div id="out-education-block" class="mt-2 space-y-1.5 text-sm text-slate-700">
+                      <p>• N6 Electrical Engineering — Tshwane North TVET College (2025)</p>
+                      <p>• National Senior Certificate (Matric) — 2022</p>
+                    </div>
+                  </div>
+                  <div class="mt-5">
+                    <h3 class="border-b border-slate-200 pb-1 text-xs font-extrabold uppercase tracking-widest text-slate-900">References</h3>
+                    <p class="mt-2 text-xs text-slate-600">Available immediately upon request.</p>
+                  </div>
+                </div>
+
+                <div id="cover-output-view" class="hidden">
+                  <div class="border-b border-slate-200 pb-4 text-sm text-slate-700">
+                    <div id="cl-sender-name" class="text-lg font-bold text-slate-900">Thabo Mokoena</div>
+                    <div id="cl-sender-contact" class="text-xs text-slate-600">Pretoria, Gauteng · 072 555 8190 · thabo.m@gmail.com</div>
+                  </div>
+                  <div id="cl-body" class="mt-5 whitespace-pre-line text-sm leading-relaxed text-slate-800">
+Dear Hiring Manager,
+
+I am writing to express my strong interest in the Junior Solar & Electrical Technician opportunity with your team. Having completed my N6 in Electrical Engineering at Tshwane North TVET College along with six months of hands-on workshop practicals, I am eager to bring a strong work ethic and practical technical support to your installations.
+
+I have attached my CV for your review and would welcome the opportunity to discuss how I can add immediate value to your operations. Thank you for your time and consideration.
+
+Kind regards,
+Thabo Mokoena
+072 555 8190
+                  </div>
+                </div>
+              </div>
+
+              <!-- Upsell Card -->
+              <div class="no-print rounded-2xl border border-amber-400/30 bg-[#111827] p-5 sm:p-6">
+                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Quotrix Systems Career Service</span>
+                    <h3 class="mt-1 text-base font-bold text-white">Want a Pro Designer Polish + 5 Custom Cover Letters (R79)?</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-slate-300">Send us your generated draft on WhatsApp for human review and custom application tailoring.</p>
+                  </div>
+                  <a href="https://wa.me/27839427274?text=Hi%20Aviwe%20%40%20Quotrix%20Systems%2C%20I%20just%20used%20the%2060s%20SA%20CV%20Builder%20and%20would%20like%20the%20R79%20Custom%20Application%20Pack!" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-xl bg-amber-500 px-4 py-3 text-center text-xs font-bold text-slate-950 transition hover:bg-amber-400 sm:text-sm">
+                    Order R79 Pack on WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================================
+         VIEW 3: SA ARTIST & MUSICIAN AI KIT
+    ======================================================================= -->
+    <div id="hub-view-artist" class="hub-view hidden">
+      <section class="no-print bg-grid-pattern border-b border-white/10 py-10 sm:py-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-300">
+              <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+              BUILT FOR SA MUSICIANS, DJs, PRODUCERS &amp; INDEPENDENT LABELS
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Turn Your Sound Into a <span class="text-amber-400">Booking-Ready EPK, Gig Pitch &amp; Release Plan</span> in 60 Seconds.
+            </h1>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Enter your stage name, genre, and upcoming release below—Quotrix AI builds your press bio, booking/radio pitch email, and 14-day TikTok/Instagram rollout plan instantly.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-10 sm:py-14">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <!-- Left Artist Form -->
+            <div class="no-print lg:col-span-5">
+              <div class="rounded-2xl border border-white/10 bg-[#111827] p-5 shadow-xl sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                  <div>
+                    <h2 class="text-lg font-bold text-white">1. Your Artist Profile</h2>
+                    <p class="text-xs text-slate-400">Fill in your details—or load a sample SA artist.</p>
+                  </div>
+                  <button id="load-sample-artist-btn" type="button" class="rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20">
+                    Load Sample Artist
+                  </button>
+                </div>
+
+                <form id="artist-kit-form" class="mt-5 space-y-4">
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label for="stage-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Stage Name / Band *</label>
+                      <input id="stage-name" type="text" required placeholder="e.g. DJ Kamo Wave" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label for="artist-city" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">City / Hood *</label>
+                      <input id="artist-city" type="text" required placeholder="e.g. Pretoria / Mamelodi" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label for="music-genre" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Primary Genre *</label>
+                      <input id="music-genre" type="text" required placeholder="e.g. Amapiano / Private School Piano" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label for="artist-role" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Role / Setup</label>
+                      <select id="artist-role" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none">
+                        <option value="Recording Artist & Vocalist">Recording Artist &amp; Vocalist</option>
+                        <option value="DJ & Music Producer">DJ &amp; Music Producer</option>
+                        <option value="Live Band / Instrumental Act">Live Band / Instrumental Act</option>
+                        <option value="Rapper / Lyricist & Performer">Rapper / Lyricist &amp; Performer</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label for="booking-contact" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Booking WhatsApp / Email *</label>
+                      <input id="booking-contact" type="text" required placeholder="e.g. 072 884 1920 · bookings@kamowave.co.za" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                    <div>
+                      <label for="social-handles" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Socials &amp; Streaming</label>
+                      <input id="social-handles" type="text" placeholder="e.g. @djkamowave (IG/TikTok) · Spotify" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="career-highlights" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Career Highlights &amp; Venues *</label>
+                    <textarea id="career-highlights" rows="2" required placeholder="e.g. Performed at Propaganda Pretoria & campus activations; 45k+ combined streams." class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+                  </div>
+
+                  <div>
+                    <label for="current-release" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Current / Upcoming Single or EP *</label>
+                    <textarea id="current-release" rows="2" required placeholder="e.g. New single 'Ebusuku ePitori' dropping next Friday—groovy late-night Amapiano." class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+                  </div>
+
+                  <div>
+                    <label for="pitch-target" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Who Are You Pitching? (Optional)</label>
+                    <input id="pitch-target" type="text" placeholder="e.g. Club promoters in Hatfield & Sandton, or YFM / Metro FM" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                  </div>
+
+                  <div id="artist-status" class="hidden rounded-xl border p-3.5 text-xs sm:text-sm"></div>
+
+                  <button id="generate-artist-btn" type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:bg-amber-400 disabled:opacity-60">
+                    <span id="generate-artist-btn-text">Generate EPK Bio, Gig Pitch &amp; Rollout Plan</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right Artist Output -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111827] p-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-artist-tab="epk" class="artist-tab-btn rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition sm:text-sm">1. EPK Press Bio</button>
+                  <button type="button" data-artist-tab="pitch" class="artist-tab-btn rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 sm:text-sm">2. Gig / Radio Pitch</button>
+                  <button type="button" data-artist-tab="rollout" class="artist-tab-btn rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 sm:text-sm">3. 14-Day Rollout</button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="copy-artist-btn" type="button" class="rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300">Copy Text</button>
+                  <button id="print-artist-btn" type="button" class="rounded-xl border border-emerald-500/35 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25">Save EPK as PDF</button>
+                </div>
+              </div>
+
+              <div id="printable-artist-kit" class="rounded-2xl border border-white/15 bg-white p-6 text-slate-900 shadow-2xl sm:p-10">
+                <!-- Tab 1: EPK Press Bio -->
+                <div id="view-epk">
+                  <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-slate-900 pb-4">
+                    <div>
+                      <div class="text-xs font-extrabold uppercase tracking-widest text-amber-700">Electronic Press Kit · Official Artist Profile</div>
+                      <h2 id="out-stage-name" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">DJ KAMO WAVE</h2>
+                      <p id="out-genre-line" class="mt-1 text-sm font-semibold text-slate-700">Amapiano &amp; Private School Piano · DJ &amp; Music Producer · Pretoria, Gauteng</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-100 px-3.5 py-2 text-xs text-slate-700">
+                      <div class="font-bold text-slate-900">Bookings &amp; Press</div>
+                      <div id="out-booking-box" class="mt-0.5">072 884 1920</div>
+                    </div>
+                  </div>
+
+                  <div class="mt-5">
+                    <h3 class="border-b border-slate-200 pb-1 text-xs font-extrabold uppercase tracking-widest text-slate-900">Short Intro (For Event Flyers &amp; MCs)</h3>
+                    <p id="out-short-bio" class="mt-2 text-sm font-medium leading-relaxed text-slate-800">
+                      Pretoria-born DJ and producer DJ Kamo Wave blends soulful Private School Amapiano keys with heavy late-night log drums built to move South African dancefloors from sunset sessions to peak-hour club sets.
+                    </p>
+                  </div>
+
+                  <div class="mt-5">
+                    <h3 class="border-b border-slate-200 pb-1 text-xs font-extrabold uppercase tracking-widest text-slate-900">Full Press Biography</h3>
+                    <div id="out-full-bio" class="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+Hailing from Mamelodi, Pretoria, DJ Kamo Wave has carved out a signature sound rooted in South Africa's vibrant Amapiano culture—balancing warm jazz-inflected chords, hypnotic percussion, and high-energy crowd control.
+
+With over 45,000 combined digital streams and standout sets at venues like Propaganda Pretoria and major Gauteng campus activations, Kamo Wave brings a disciplined, crowd-first approach to every lineup. His upcoming single, "Ebusuku ePitori," captures the pulse of Pretoria's weekend nightlife.
+                    </div>
+                  </div>
+
+                  <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Key Highlights &amp; Sound</h4>
+                      <ul id="out-highlights-list" class="mt-2 space-y-1.5 text-xs text-slate-700 sm:text-sm">
+                        <li>• Genre: Amapiano / Private School Piano</li>
+                        <li>• 45,000+ Combined Digital Streams</li>
+                        <li>• Venues: Propaganda Pretoria &amp; Gauteng Activations</li>
+                      </ul>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Socials, Streaming &amp; Contact</h4>
+                      <div id="out-socials-box" class="mt-2 space-y-1.5 text-xs text-slate-700 sm:text-sm">
+                        <p><strong>Handles:</strong> @djkamowave (IG / TikTok)</p>
+                        <p><strong>Platforms:</strong> Spotify, Apple Music, YouTube</p>
+                        <p><strong>Bookings:</strong> 072 884 1920</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 2: Pitch -->
+                <div id="view-pitch" class="hidden">
+                  <div class="border-b border-slate-200 pb-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-700">Ready-to-Send Promoter / Radio Pitch</div>
+                    <div id="out-pitch-subject" class="mt-1 text-base font-bold text-slate-900">
+                      Subject: Booking &amp; New Single Submission: DJ Kamo Wave — "Ebusuku ePitori" (Pretoria)
+                    </div>
+                  </div>
+                  <div id="out-pitch-body" class="mt-5 whitespace-pre-line text-sm leading-relaxed text-slate-800">
+Hi Team,
+
+I hope your week is going well. I'm reaching out to share my latest EPK and upcoming Amapiano single, "Ebusuku ePitori," ahead of your upcoming weekend lineups and playlist updates.
+
+Based in Pretoria, I've built strong local momentum with 45,000+ streams and high-energy sets at Propaganda Pretoria and Gauteng campus events.
+
+Kind regards,
+DJ Kamo Wave
+Bookings: 072 884 1920
+                  </div>
+                </div>
+
+                <!-- Tab 3: Rollout -->
+                <div id="view-rollout" class="hidden">
+                  <div class="border-b border-slate-200 pb-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-700">TikTok, Instagram Reels &amp; WhatsApp Strategy</div>
+                    <h3 id="out-rollout-title" class="mt-1 text-lg font-extrabold text-slate-900">
+                      14-Day Single Release &amp; Promo Checklist — DJ Kamo Wave
+                    </h3>
+                  </div>
+                  <div id="out-rollout-steps" class="mt-5 space-y-3 text-sm leading-relaxed text-slate-800">
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                      <div class="font-bold text-slate-900">Days 1–4: Teaser &amp; Studio Hook (TikTok &amp; IG Reels)</div>
+                      <p class="mt-1 text-slate-700">Post a 15-second vertical video playing the drop of "Ebusuku ePitori" in the studio or car with on-screen text: "Pretoria, are we ready for Friday?"</p>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                      <div class="font-bold text-slate-900">Days 5–7: DJ / Dance Challenge &amp; WhatsApp Broadcast</div>
+                      <p class="mt-1 text-slate-700">Share the snippet with 3 local dancers/DJs to test crowd reaction, and send a voice-note + pre-save link to your WhatsApp fan broadcast list.</p>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                      <div class="font-bold text-slate-900">Days 8–10 (Release Weekend): Out Now Push &amp; Promoter Pitch</div>
+                      <p class="mt-1 text-slate-700">Drop official artwork + streaming link across all bios, pin the performance clip, and send your Gig/Radio Pitch email to 10 target venues and compilers.</p>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                      <div class="font-bold text-slate-900">Days 11–14: Live Crowd Reaction &amp; Recap</div>
+                      <p class="mt-1 text-slate-700">Film crowd reactions when playing the track live over the weekend and post a thank-you reel tagging the venue and supporters.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Artist Pack Upsell -->
+              <div class="no-print rounded-2xl border border-amber-400/30 bg-[#111827] p-5 sm:p-6">
+                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Quotrix Systems Creator Studio</span>
+                    <h3 class="mt-1 text-base font-bold text-white">Need a Designed PDF Press Kit + 10 Promoter Pitch Emails (R99)?</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-slate-300">Send us your generated bio and press photos on WhatsApp for a custom visual EPK PDF and 10 tailored venue/radio pitches.</p>
+                  </div>
+                  <a href="https://wa.me/27839427274?text=Hi%20Aviwe%20%40%20Quotrix%20Systems%2C%20I%20just%20used%20the%20SA%20Artist%20AI%20Kit%20and%20would%20like%20the%20R99%20EPK%20%26%20Booking%20Pitch%20Pack!" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-xl bg-amber-500 px-4 py-3 text-center text-xs font-bold text-slate-950 transition hover:bg-amber-400 sm:text-sm">
+                    Order R99 Artist Pack
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================================
+         VIEW 4: COMMUNITIES, STOKVELS & CHURCHES
+    ======================================================================= -->
+    <div id="hub-view-community" class="hub-view hidden">
+      <section class="bg-grid-pattern border-b border-white/10 py-14 sm:py-20">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-300">
+            <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+            STOKVELS · BURIAL SOCIETIES · BODY CORPORATES · CHURCHES
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Transparent, Stress-Free Admin for <span class="text-amber-400">South African Communities &amp; Stokvels</span>.
+          </h1>
+          <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-300">
+            Treasurers, secretaries, and committee chairs shouldn't have to chase contributions manually or spend hours typing monthly reports. Quotrix Systems turns member payments, WhatsApp notices, and maintenance logs into clean Google Sheets records and automated member updates.
+          </p>
+
+          <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div class="rounded-2xl border border-white/10 bg-[#111827] p-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400">01 · Stokvels &amp; Societies</div>
+              <h2 class="mt-2 text-lg font-bold text-white">Contribution &amp; Payout Ledger</h2>
+              <p class="mt-2 text-sm text-slate-300">Logs monthly deposits automatically, flags late payments politely, and generates a clear monthly summary for every member.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-[#111827] p-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400">02 · HOAs &amp; Complexes</div>
+              <h2 class="mt-2 text-lg font-bold text-white">Resident Issue &amp; Maintenance Log</h2>
+              <p class="mt-2 text-sm text-slate-300">Converts resident gate, water, or electrical fault messages into an organized repair sheet with status updates.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-[#111827] p-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400">03 · Churches &amp; NPOs</div>
+              <h2 class="mt-2 text-lg font-bold text-white">Event &amp; Volunteer Coordinator</h2>
+              <p class="mt-2 text-sm text-slate-300">Automates event RSVPs, roster reminders, and donor/member thank-you messages without expensive software.</p>
+            </div>
+          </div>
+
+          <div class="mt-10 rounded-2xl border border-amber-400/35 bg-[#111827] p-6 sm:p-8">
+            <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+              <div>
+                <h3 class="text-xl font-bold text-white">Want Early Access or a Custom Community Setup?</h3>
+                <p class="mt-1 text-sm text-slate-300">Message Quotrix Systems on WhatsApp with your group type (Stokvel, HOA, Church, or NPO) to join our pilot batch.</p>
+              </div>
+              <a
+                href="https://wa.me/27839427274?text=Hi%20Quotrix%20Systems%2C%20I%27d%20like%20to%20set%20up%20the%20Community%20%2F%20Stokvel%20Admin%20Assistant%20for%20our%20group!"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 rounded-xl bg-amber-500 px-6 py-3.5 text-center text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400"
+              >
+                Request Community Pilot on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="no-print border-t border-white/10 bg-[#090D16] py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="text-base font-bold text-white">Quotrix Systems</span>
+          <span class="rounded-md bg-white/5 px-2 py-0.5 text-xs font-semibold text-amber-400">@quotrixsystems</span>
+        </div>
+        <p class="mt-1.5 text-xs text-slate-400">
+          Practical AI &amp; workflow automation for South African SMEs, students, artists &amp; communities.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-xs text-slate-400 sm:text-sm">
+        <button type="button" data-switch-hub="sme" class="hub-jump hover:text-amber-400">Trade SMEs</button>
+        <button type="button" data-switch-hub="cv" class="hub-jump hover:text-amber-400">60s CV Builder</button>
+        <button type="button" data-switch-hub="artist" class="hub-jump hover:text-amber-400">Artist AI Kit</button>
+        <a href="tel:+27839427274" class="hover:text-amber-400">+27 83 942 7274</a>
+        <a href="mailto:quotrixsystems@gmail.com" class="font-medium text-amber-400 hover:underline">quotrixsystems@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. UNIFIED SUITE SWITCHER (SMEs | CV Builder | Artist Kit | Communities)
+      // =========================================================================
+      const hubViews = {
+        sme: document.getElementById('hub-view-sme'),
+        cv: document.getElementById('hub-view-cv'),
+        artist: document.getElementById('hub-view-artist'),
+        community: document.getElementById('hub-view-community')
+      };
+
+      const hubTabButtons = Array.from(document.querySelectorAll('.hub-tab-btn'));
+      let activeHub = 'sme';
+
+      function switchHub(hubKey) {
+        if (!hubViews[hubKey]) return;
+        activeHub = hubKey;
+
+        Object.keys(hubViews).forEach((key) => {
+          hubViews[key].classList.toggle('hidden', key !== hubKey);
+        });
+
+        hubTabButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-hub') === hubKey;
+          btn.className = isMatch
+            ? 'hub-tab-btn shrink-0 rounded-xl bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition'
+            : 'hub-tab-btn shrink-0 rounded-xl border border-white/15 bg-[#111827] px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300';
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      hubTabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchHub(btn.getAttribute('data-hub')));
+      });
+
+      document.querySelectorAll('.hub-jump').forEach((el) => {
+        el.addEventListener('click', () => {
+          const targetHub = el.getAttribute('data-switch-hub');
+          if (targetHub) switchHub(targetHub);
+        });
+      });
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        iconOpen.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      document.querySelectorAll('.mobile-hub-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchHub(btn.getAttribute('data-switch-hub'));
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // =========================================================================
+      // 2. SME WORKFLOW INTERACTIVE DEMO & AUDIT FORM
+      // =========================================================================
+      const SCENARIOS = {
+        solar: {
+          sheetTabLabel: 'Google Sheets · Trade Leads Pipeline (Row Added Automatically)',
+          senderName: 'Sipho Ndlovu',
+          senderEmail: 'sipho.ndlovu@ndlovulogistics.co.za',
+          subject: 'Urgent Solar & Electrical Quote – 8kW Hybrid System (Weltevreden Park)',
+          timestamp: 'Today, 08:42 SAST',
+          body: `Hi team,\n\nMy name is Sipho Ndlovu from Ndlovu Logistics. We need an urgent quote for a solar backup & electrical tie-in at our property in Weltevreden Park, Roodepoort.\n\nWe want an 8kW hybrid inverter, a 10kWh lithium battery bank, and 12 solar panels installed promptly.\n\nPlease call me on 072 481 9304 or reply to book a site assessment this week.\n\nThanks,\nSipho Ndlovu`,
+          extractedJson: {
+            client_name: 'Sipho Ndlovu',
+            company_name: 'Ndlovu Logistics',
+            phone_number: '072 481 9304',
+            suburb_city: 'Weltevreden Park, Roodepoort',
+            service_requested: '8kW hybrid inverter, 10kWh lithium battery, 12 solar panels',
+            urgency: 'High',
+            draft_reply: 'Hi Sipho, thank you for contacting Quotrix Systems regarding your 8kW hybrid inverter, 10kWh lithium battery, and 12-panel quote in Weltevreden Park, Roodepoort. We have logged your urgent request and will call you on 072 481 9304 shortly to arrange a site assessment.'
+          },
+          sheetRow: ['Sipho Ndlovu', 'Ndlovu Logistics', '072 481 9304', 'Weltevreden Park, Roodepoort', '8kW hybrid + 10kWh battery + 12 panels', 'High']
+        },
+        plumbing: {
+          sheetTabLabel: 'Google Sheets · Trade Leads Pipeline (Row Added Automatically)',
+          senderName: 'Pieter van der Merwe',
+          senderEmail: 'pieter@vdmproperties.co.za',
+          subject: 'Quote Request: 200L Solar Geyser Replacement – Bryanston',
+          timestamp: 'Today, 09:50 SAST',
+          body: `Good morning,\n\nI'm Pieter van der Merwe managing a residential rental unit in Bryanston, Sandton. The existing 200L geyser is leaking and we want a quote to replace it with a high-pressure solar geyser system.\n\nPlease reach me on 082 734 1189.\n\nRegards,\nPieter van der Merwe`,
+          extractedJson: {
+            client_name: 'Pieter van der Merwe',
+            company_name: 'VdM Properties',
+            phone_number: '082 734 1189',
+            suburb_city: 'Bryanston, Sandton',
+            service_requested: '200L high-pressure solar geyser replacement + leak check',
+            urgency: 'High',
+            draft_reply: 'Hi Pieter, thanks for reaching out regarding the leaking geyser and 200L high-pressure solar geyser quote in Bryanston, Sandton. We have logged your urgent request and will call you on 082 734 1189 shortly.'
+          },
+          sheetRow: ['Pieter van der Merwe', 'VdM Properties', '082 734 1189', 'Bryanston, Sandton', '200L solar geyser quote + leak check', 'High']
+        },
+        hvac: {
+          sheetTabLabel: 'Google Sheets · Trade Leads Pipeline (Row Added Automatically)',
+          senderName: 'Lerato Khumalo',
+          senderEmail: 'lerato@khumalocoldchain.co.za',
+          subject: 'HVAC Quote – 4x Split Aircons & Quarterly Service (Centurion)',
+          timestamp: 'Today, 11:05 SAST',
+          body: `Hi team,\n\nI'm Lerato Khumalo at Khumalo Cold Chain. We need a quote to supply and install 4x inverter split air-conditioning units in Lyttelton, Centurion, plus quarterly maintenance.\n\nCall me on 083 619 4420.\n\nThanks,\nLerato Khumalo`,
+          extractedJson: {
+            client_name: 'Lerato Khumalo',
+            company_name: 'Khumalo Cold Chain',
+            phone_number: '083 619 4420',
+            suburb_city: 'Lyttelton, Centurion',
+            service_requested: '4x inverter split AC units + quarterly maintenance',
+            urgency: 'Medium',
+            draft_reply: 'Hi Lerato, thank you for contacting us regarding the 4 inverter split air-con units and quarterly HVAC maintenance quote in Lyttelton, Centurion. We will call you on 083 619 4420 with quote options.'
+          },
+          sheetRow: ['Lerato Khumalo', 'Khumalo Cold Chain', '083 619 4420', 'Lyttelton, Centurion', '4x split AC + quarterly service', 'Medium']
+        }
+      };
+
+      const STEP_META = {
+        1: { kicker: 'Stage 01 · Incoming Quote Email', title: 'Customer Sends an Unstructured Quote Request', desc: 'Details like contact numbers, suburbs, inverter sizes, and urgency arrive in everyday email wording.' },
+        2: { kicker: 'Stage 02 · AI JSON Extraction', title: 'Gemini Extracts Structured Fields Into Clean JSON', desc: 'Each field is parsed cleanly so no raw JSON ever leaks into your spreadsheet columns.' },
+        3: { kicker: 'Stage 03 · Clean Google Sheets CRM', title: 'Every Field Lands in Its Own Dedicated Column', desc: 'Estimators see a clean row ready for filtering by suburb, urgency, or system size.' },
+        4: { kicker: 'Stage 04 · Drafted Gmail Reply', title: 'Personalized Response Waits in Gmail Drafts', desc: 'A tailored reply referencing the client’s name, system specs, and suburb is drafted automatically.' }
+      };
+
+      let activeScenarioKey = 'solar';
+      let activeStep = 1;
+
+      const stageKickerEl = document.getElementById('stage-kicker');
+      const stageTitleEl = document.getElementById('stage-title');
+      const stageDescEl = document.getElementById('stage-desc');
+      const stageContentEl = document.getElementById('stage-content');
+      const stepButtons = Array.from(document.querySelectorAll('.workflow-step-btn'));
+      const scenarioButtons = Array.from(document.querySelectorAll('.scenario-btn'));
+
+      function renderStage() {
+        const scenario = SCENARIOS[activeScenarioKey] || SCENARIOS.solar;
+        const meta = STEP_META[activeStep];
+
+        stageKickerEl.textContent = meta.kicker;
+        stageTitleEl.textContent = meta.title;
+        stageDescEl.textContent = meta.desc;
+
+        stepButtons.forEach((btn) => {
+          const stepNum = Number(btn.getAttribute('data-step'));
+          const badge = btn.querySelector('.step-badge');
+          const label = btn.querySelector('div > div:first-child');
+          const isCurrent = stepNum === activeStep;
+          btn.setAttribute('aria-selected', String(isCurrent));
+          btn.className = isCurrent
+            ? 'workflow-step-btn group flex items-center gap-3.5 rounded-2xl border border-amber-400/70 bg-amber-500/10 p-4 text-left transition'
+            : 'workflow-step-btn group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#111827] p-4 text-left transition hover:border-white/25';
+          badge.className = isCurrent
+            ? 'step-badge flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-sm font-extrabold text-slate-950'
+            : 'step-badge flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sm font-extrabold text-slate-200';
+          label.className = isCurrent
+            ? 'text-xs font-semibold uppercase tracking-wider text-amber-300'
+            : 'text-xs font-semibold uppercase tracking-wider text-slate-400';
+        });
+
+        scenarioButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-scenario') === activeScenarioKey;
+          btn.className = isSelected
+            ? 'scenario-btn rounded-xl border border-amber-400 bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition sm:text-sm'
+            : 'scenario-btn rounded-xl border border-white/15 bg-[#111827] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300 sm:text-sm';
+        });
+
+        if (activeStep === 1) {
+          stageContentEl.innerHTML = `
+            <div class="rounded-2xl border border-white/10 bg-[#090D16] p-4 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5 text-xs text-slate-400">
+                <div><span class="font-semibold text-white">From:</span> ${escapeHtml(scenario.senderName)} &lt;${escapeHtml(scenario.senderEmail)}&gt;</div>
+                <div>${escapeHtml(scenario.timestamp)}</div>
+              </div>
+              <div class="mt-3.5 text-sm font-bold text-amber-300 sm:text-base">Subject: ${escapeHtml(scenario.subject)}</div>
+              <pre class="custom-scroll mt-3.5 whitespace-pre-wrap rounded-xl border border-white/5 bg-[#111827]/70 p-4 font-sans text-sm leading-relaxed text-slate-200">${escapeHtml(scenario.body)}</pre>
+            </div>
+          `;
+        } else if (activeStep === 2) {
+          stageContentEl.innerHTML = `
+            <pre class="custom-scroll overflow-x-auto rounded-2xl border border-white/10 bg-[#090D16] p-4 text-xs leading-relaxed text-emerald-300 sm:text-sm"><code>${escapeHtml(JSON.stringify(scenario.extractedJson, null, 2))}</code></pre>
+          `;
+        } else if (activeStep === 3) {
+          const headers = ['Client Name', 'Company', 'Phone', 'Suburb', 'Service Requested', 'Urgency'];
+          stageContentEl.innerHTML = `
+            <div class="rounded-2xl border border-white/10 bg-[#090D16] p-4">
+              <div class="mb-3 text-xs font-semibold text-emerald-400">● ${escapeHtml(scenario.sheetTabLabel)}</div>
+              <div class="custom-scroll overflow-x-auto rounded-xl border border-white/10">
+                <table class="min-w-full divide-y divide-white/10 text-left text-xs sm:text-sm">
+                  <thead class="bg-[#111827] text-slate-300">
+                    <tr>${headers.map((h) => `<th class="whitespace-nowrap px-3.5 py-3 font-bold">${escapeHtml(h)}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/10 bg-[#090D16]">
+                    <tr class="bg-amber-500/10">${scenario.sheetRow.map((c) => `<td class="whitespace-nowrap px-3.5 py-3 text-slate-100">${escapeHtml(c)}</td>`).join('')}</tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        } else if (activeStep === 4) {
+          stageContentEl.innerHTML = `
+            <div class="rounded-2xl border border-white/10 bg-[#090D16] p-4 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+                <div class="text-xs text-slate-300 sm:text-sm"><span class="text-slate-400">Draft To:</span> <span class="font-semibold text-white">${escapeHtml(scenario.senderEmail)}</span></div>
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">Saved in Gmail Drafts</span>
+              </div>
+              <div class="mt-3.5 text-sm font-bold text-white">Subject: Re: ${escapeHtml(scenario.subject)}</div>
+              <div class="mt-3 rounded-xl border border-white/10 bg-[#111827] p-4 text-sm leading-relaxed text-slate-200">${escapeHtml(scenario.extractedJson.draft_reply)}</div>
+            </div>
+          `;
+        }
+      }
+
+      stepButtons.forEach((btn) => btn.addEventListener('click', () => { activeStep = Number(btn.getAttribute('data-step')); renderStage(); }));
+      scenarioButtons.forEach((btn) => btn.addEventListener('click', () => { activeScenarioKey = btn.getAttribute('data-scenario'); renderStage(); }));
+      document.getElementById('prev-step-btn').addEventListener('click', () => { activeStep = activeStep > 1 ? activeStep - 1 : 4; renderStage(); });
+      document.getElementById('next-step-btn').addEventListener('click', () => { activeStep = activeStep < 4 ? activeStep + 1 : 1; renderStage(); });
+
+      const packageSelect = document.getElementById('selected-package');
+      document.querySelectorAll('.select-pkg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pkgValue = btn.getAttribute('data-package');
+          if (pkgValue) packageSelect.value = pkgValue;
+          document.getElementById('audit-form').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const temp = document.createElement('input');
+          temp.value = 'quotrixsystems@gmail.com';
+          document.body.appendChild(temp);
+          temp.select();
+          try { document.execCommand('copy'); copyEmailBtn.textContent = 'Copied!'; } catch (e) {}
+          document.body.removeChild(temp);
+          setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 2000);
+        });
+      }
+
+      const inquiryForm = document.getElementById('inquiry-form');
+      const feedbackEl = document.getElementById('form-feedback');
+      inquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById('full-name').value.trim();
+        const companyName = document.getElementById('company-name').value.trim();
+        const replyEmail = document.getElementById('reply-email').value.trim();
+        const phoneSuburb = document.getElementById('phone-suburb').value.trim();
+        const tradeType = document.getElementById('trade-type').value;
+        const selectedPkg = document.getElementById('selected-package').value;
+        const quoteDetails = document.getElementById('quote-details').value.trim();
+
+        if (!fullName || !companyName || !replyEmail || !quoteDetails) {
+          feedbackEl.className = 'rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200';
+          feedbackEl.textContent = 'Please fill in your Name, Business Name, Email, and Quote Details before submitting.';
+          return;
+        }
+
+        const mailSubject = `Quotrix Audit Request — ${companyName} (${fullName})`;
+        const mailBody = `Name: ${fullName}\nBusiness: ${companyName}\nEmail: ${replyEmail}\nPhone/Area: ${phoneSuburb || 'N/A'}\nTrade: ${tradeType}\nPackage: ${selectedPkg}\n\nDetails:\n${quoteDetails}`;
+        const mailtoHref = `mailto:quotrixsystems@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+
+        feedbackEl.className = 'rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-200';
+        feedbackEl.innerHTML = `<div class="font-bold text-emerald-300">Audit summary ready for quotrixsystems@gmail.com</div><div class="mt-2"><a href="${mailtoHref}" class="inline-flex items-center rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400">Open Email to quotrixsystems@gmail.com</a></div>`;
+      });
+
+      renderStage();
+
+      // =========================================================================
+      // SHARED GEMINI HELPER WITH EXPONENTIAL BACKOFF
+      // =========================================================================
+      async function callGeminiStructured(promptText, systemInstructionText, schemaObj, maxRetries = 3) {
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ parts: [{ text: promptText }] }],
+          systemInstruction: { parts: [{ text: systemInstructionText }] },
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: schemaObj
+          }
+        };
+
+        let delay = 1000;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          try {
+            const response = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const result = await response.json();
+            const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!rawText) throw new Error('Empty response');
+            return JSON.parse(rawText);
+          } catch (err) {
+            if (attempt === maxRetries) throw err;
+            await new Promise((r) => setTimeout(r, delay));
+            delay *= 2;
+          }
+        }
+      }
+
+      // =========================================================================
+      // 3. 60-SECOND SA CV & COVER LETTER BUILDER
+      // =========================================================================
+      const cvForm = document.getElementById('cv-builder-form');
+      const cvGenerateBtn = document.getElementById('generate-btn');
+      const cvGenerateBtnText = document.getElementById('generate-btn-text');
+      const cvStatusBox = document.getElementById('builder-status');
+      const cvTabButtons = Array.from(document.querySelectorAll('.doc-tab-btn'));
+      const cvView = document.getElementById('cv-output-view');
+      const coverView = document.getElementById('cover-output-view');
+      let activeCvTab = 'cv';
+
+      function setCvStatus(type, msg) {
+        const styles = {
+          loading: 'rounded-xl border border-amber-400/40 bg-amber-500/10 p-3.5 text-xs sm:text-sm text-amber-200',
+          success: 'rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-xs sm:text-sm text-emerald-200',
+          error: 'rounded-xl border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs sm:text-sm text-rose-200'
+        };
+        cvStatusBox.className = styles[type] || styles.loading;
+        cvStatusBox.textContent = msg;
+      }
+
+      cvTabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCvTab = btn.getAttribute('data-doc-tab');
+          cvTabButtons.forEach((b) => {
+            const match = b.getAttribute('data-doc-tab') === activeCvTab;
+            b.className = match
+              ? 'doc-tab-btn rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition sm:text-sm'
+              : 'doc-tab-btn rounded-xl border border-white/15 bg-[#090D16] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 sm:text-sm';
+          });
+          cvView.classList.toggle('hidden', activeCvTab !== 'cv');
+          coverView.classList.toggle('hidden', activeCvTab !== 'cover');
+        });
+      });
+
+      document.getElementById('fill-sample-btn').addEventListener('click', () => {
+        document.getElementById('applicant-name').value = 'Lerato Khumalo';
+        document.getElementById('applicant-city').value = 'Johannesburg, Gauteng';
+        document.getElementById('applicant-phone').value = '081 492 3310';
+        document.getElementById('applicant-email').value = 'lerato.khumalo@gmail.com';
+        document.getElementById('target-role').value = 'Junior Administrative & Operations Assistant';
+        document.getElementById('career-stage').value = 'University / TVET Student or Graduate';
+        document.getElementById('education-details').value = 'Diploma in Business Management — University of Johannesburg (2025); Matric Bachelor Pass (2022)';
+        document.getElementById('experience-details').value = '6-month student admin assistant at UJ faculty office handling student queries, Excel logs, and scheduling.';
+        document.getElementById('skills-details').value = 'MS Excel & Google Sheets, Gmail & Calendar Coordination, Customer Support, Data Entry, English, IsiZulu & Sesotho';
+        document.getElementById('job-advert').value = 'Applying for an Operations & Admin Coordinator role at a Gauteng service company.';
+        setCvStatus('success', 'Sample profile loaded! Click "Generate SA CV & Cover Letter".');
+      });
+
+      function renderCvDocs(formData, aiData) {
+        document.getElementById('out-name').textContent = formData.name.toUpperCase();
+        document.getElementById('out-role-headline').textContent = `${formData.targetRole} · ${formData.careerStage}`;
+        document.getElementById('out-contact-line').textContent = `${formData.city} · ${formData.phone} · ${formData.email}`;
+        document.getElementById('out-summary').textContent = aiData.professional_summary;
+        document.getElementById('out-skills-list').innerHTML = (aiData.skills_list || []).map((s) => `<li>• ${escapeHtml(s)}</li>`).join('');
+
+        const expBlock = document.getElementById('out-experience-block');
+        if (aiData.experience_items && aiData.experience_items.length) {
+          expBlock.innerHTML = aiData.experience_items.map((item) => `
+            <div>
+              <div class="font-bold text-slate-900">${escapeHtml(item.title)}</div>
+              <ul class="mt-1 list-disc space-y-1 pl-5">${(item.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+            </div>
+          `).join('');
+        } else {
+          expBlock.innerHTML = `<p>${escapeHtml(formData.experience || 'Motivated entry-level candidate ready for immediate workplace training.')}</p>`;
+        }
+
+        document.getElementById('out-education-block').innerHTML = (aiData.education_items || [formData.education]).map((e) => `<p>• ${escapeHtml(e)}</p>`).join('');
+        document.getElementById('cl-sender-name').textContent = formData.name;
+        document.getElementById('cl-sender-contact').textContent = `${formData.city} · ${formData.phone} · ${formData.email}`;
+        document.getElementById('cl-body').textContent = aiData.cover_letter;
+      }
+
+      cvForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = {
+          name: document.getElementById('applicant-name').value.trim(),
+          city: document.getElementById('applicant-city').value.trim(),
+          phone: document.getElementById('applicant-phone').value.trim(),
+          email: document.getElementById('applicant-email').value.trim(),
+          targetRole: document.getElementById('target-role').value.trim(),
+          careerStage: document.getElementById('career-stage').value,
+          education: document.getElementById('education-details').value.trim(),
+          experience: document.getElementById('experience-details').value.trim(),
+          skills: document.getElementById('skills-details').value.trim(),
+          jobAdvert: document.getElementById('job-advert').value.trim()
+        };
+
+        if (!formData.name || !formData.city || !formData.phone || !formData.email || !formData.targetRole || !formData.education || !formData.skills) {
+          setCvStatus('error', 'Please fill in all required fields marked with * before generating.');
+          return;
+        }
+
+        cvGenerateBtn.disabled = true;
+        cvGenerateBtnText.textContent = 'Generating South African CV & Cover Letter...';
+        setCvStatus('loading', 'Quotrix AI is structuring your CV and writing a tailored cover letter...');
+
+        const cvSchema = {
+          type: 'OBJECT',
+          properties: {
+            professional_summary: { type: 'STRING' },
+            skills_list: { type: 'ARRAY', items: { type: 'STRING' } },
+            experience_items: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  title: { type: 'STRING' },
+                  bullets: { type: 'ARRAY', items: { type: 'STRING' } }
+                },
+                required: ['title', 'bullets']
+              }
+            },
+            education_items: { type: 'ARRAY', items: { type: 'STRING' } },
+            cover_letter: { type: 'STRING' }
+          },
+          required: ['professional_summary', 'skills_list', 'experience_items', 'education_items', 'cover_letter']
+        };
+
+        try {
+          const aiRes = await callGeminiStructured(
+            `Create an ATS-friendly South African CV and tailored Cover Letter for ${formData.name} (${formData.city}) applying for ${formData.targetRole} (${formData.careerStage}). Education: ${formData.education}. Experience: ${formData.experience || 'Entry-level'}. Skills: ${formData.skills}. Context: ${formData.jobAdvert || 'SA employer'}.`,
+            'You are a South African HR recruiter. Never invent fake employers or degrees; refine only the provided facts.',
+            cvSchema
+          );
+          renderCvDocs(formData, aiRes);
+          setCvStatus('success', 'Done! Switch between the "South African CV" and "Cover Letter" tabs or click "Print / Save PDF".');
+        } catch (err) {
+          const skillArr = formData.skills.split(',').map((s) => s.trim()).filter(Boolean);
+          const eduArr = formData.education.split(';').map((e) => e.trim()).filter(Boolean);
+          renderCvDocs(formData, {
+            professional_summary: `Motivated ${formData.careerStage.toLowerCase()} targeting a ${formData.targetRole} role in ${formData.city}. Brings strong training in ${skillArr.slice(0, 3).join(', ')}.`,
+            skills_list: skillArr,
+            experience_items: formData.experience ? [{ title: 'Practical Experience & Projects', bullets: [formData.experience] }] : [],
+            education_items: eduArr,
+            cover_letter: `Dear Hiring Manager,\n\nI am writing to apply for the ${formData.targetRole} position. Based in ${formData.city}, I hold ${formData.education} and bring practical skills in ${formData.skills}.\n\nThank you for considering my application.\n\nKind regards,\n${formData.name}\n${formData.phone}`
+          });
+          setCvStatus('success', 'Your CV and Cover Letter have been formatted on the right!');
+        } finally {
+          cvGenerateBtn.disabled = false;
+          cvGenerateBtnText.textContent = 'Generate SA CV & Cover Letter';
+        }
+      });
+
+      document.getElementById('copy-doc-btn').addEventListener('click', () => {
+        const txt = activeCvTab === 'cv' ? cvView.innerText : coverView.innerText;
+        const box = document.createElement('textarea');
+        box.value = txt;
+        document.body.appendChild(box);
+        box.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(box);
+        const btn = document.getElementById('copy-doc-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Text'; }, 2000);
+      });
+
+      document.getElementById('print-doc-btn').addEventListener('click', () => {
+        document.getElementById('printable-cv-document').classList.add('print-target-active');
+        document.getElementById('printable-artist-kit').classList.remove('print-target-active');
+        window.print();
+      });
+
+      // =========================================================================
+      // 4. SA ARTIST & MUSICIAN AI KIT
+      // =========================================================================
+      const artistForm = document.getElementById('artist-kit-form');
+      const artistGenerateBtn = document.getElementById('generate-artist-btn');
+      const artistGenerateBtnText = document.getElementById('generate-artist-btn-text');
+      const artistStatusBox = document.getElementById('artist-status');
+      const artistTabButtons = Array.from(document.querySelectorAll('.artist-tab-btn'));
+      const artistViews = {
+        epk: document.getElementById('view-epk'),
+        pitch: document.getElementById('view-pitch'),
+        rollout: document.getElementById('view-rollout')
+      };
+      let activeArtistTab = 'epk';
+
+      function setArtistStatus(type, msg) {
+        const styles = {
+          loading: 'rounded-xl border border-amber-400/40 bg-amber-500/10 p-3.5 text-xs sm:text-sm text-amber-200',
+          success: 'rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-xs sm:text-sm text-emerald-200',
+          error: 'rounded-xl border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs sm:text-sm text-rose-200'
+        };
+        artistStatusBox.className = styles[type] || styles.loading;
+        artistStatusBox.textContent = msg;
+      }
+
+      artistTabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeArtistTab = btn.getAttribute('data-artist-tab');
+          artistTabButtons.forEach((b) => {
+            const match = b.getAttribute('data-artist-tab') === activeArtistTab;
+            b.className = match
+              ? 'artist-tab-btn rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition sm:text-sm'
+              : 'artist-tab-btn rounded-xl border border-white/15 bg-[#090D16] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 sm:text-sm';
+          });
+          Object.keys(artistViews).forEach((k) => artistViews[k].classList.toggle('hidden', k !== activeArtistTab));
+        });
+      });
+
+      document.getElementById('load-sample-artist-btn').addEventListener('click', () => {
+        document.getElementById('stage-name').value = 'Naledi Soul';
+        document.getElementById('artist-city').value = 'Johannesburg / Soweto, Gauteng';
+        document.getElementById('music-genre').value = 'Afro-Soul & R&B';
+        document.getElementById('artist-role').value = 'Recording Artist & Vocalist';
+        document.getElementById('booking-contact').value = '081 309 7741 · bookings@naledisoul.co.za';
+        document.getElementById('social-handles').value = '@naledisoul_sa (IG & TikTok) · Spotify & Apple Music';
+        document.getElementById('career-highlights').value = 'Performed live at Untitled Basement Braamfontein & Sofar Sounds Joburg; 30k+ streams across DSPs.';
+        document.getElementById('current-release').value = 'Debut 4-track EP "Letters After Midnight" releasing this month.';
+        document.getElementById('pitch-target').value = 'Live music venues in Joburg/Pretoria, Kaya 959 & Metro FM';
+        setArtistStatus('success', 'Sample artist profile loaded! Click "Generate EPK Bio, Gig Pitch & Rollout Plan".');
+      });
+
+      function renderArtistKit(data, ai) {
+        document.getElementById('out-stage-name').textContent = data.stageName.toUpperCase();
+        document.getElementById('out-genre-line').textContent = `${data.genre} · ${data.role} · ${data.city}`;
+        document.getElementById('out-booking-box').textContent = data.contact;
+        document.getElementById('out-short-bio').textContent = ai.short_intro_bio;
+        document.getElementById('out-full-bio').textContent = ai.full_press_bio;
+        document.getElementById('out-highlights-list').innerHTML = (ai.key_highlights || []).map((i) => `<li>• ${escapeHtml(i)}</li>`).join('');
+        document.getElementById('out-socials-box').innerHTML = `
+          <p><strong>Socials &amp; DSPs:</strong> ${escapeHtml(data.socials || 'Listed on request')}</p>
+          <p><strong>Current Focus:</strong> ${escapeHtml(data.currentRelease)}</p>
+          <p><strong>Bookings:</strong> ${escapeHtml(data.contact)}</p>
+        `;
+        document.getElementById('out-pitch-subject').textContent = `Subject: ${ai.pitch_subject.replace(/^Subject:\s*/i, '')}`;
+        document.getElementById('out-pitch-body').textContent = ai.pitch_email_body;
+        document.getElementById('out-rollout-title').textContent = `14-Day Release & Promo Checklist — ${data.stageName}`;
+        document.getElementById('out-rollout-steps').innerHTML = (ai.rollout_phases || []).map((p) => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <div class="font-bold text-slate-900">${escapeHtml(p.phase_title)}</div>
+            <p class="mt-1 text-slate-700">${escapeHtml(p.action_plan)}</p>
+          </div>
+        `).join('');
+      }
+
+      artistForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+          stageName: document.getElementById('stage-name').value.trim(),
+          city: document.getElementById('artist-city').value.trim(),
+          genre: document.getElementById('music-genre').value.trim(),
+          role: document.getElementById('artist-role').value,
+          contact: document.getElementById('booking-contact').value.trim(),
+          socials: document.getElementById('social-handles').value.trim(),
+          careerHighlights: document.getElementById('career-highlights').value.trim(),
+          currentRelease: document.getElementById('current-release').value.trim(),
+          pitchTarget: document.getElementById('pitch-target').value.trim()
+        };
+
+        if (!data.stageName || !data.city || !data.genre || !data.contact || !data.careerHighlights || !data.currentRelease) {
+          setArtistStatus('error', 'Please fill in all required fields marked with * before generating.');
+          return;
+        }
+
+        artistGenerateBtn.disabled = true;
+        artistGenerateBtnText.textContent = 'Generating EPK Bio, Gig Pitch & Rollout...';
+        setArtistStatus('loading', 'Quotrix AI is crafting your press bio, booking pitch, and 14-day rollout...');
+
+        const artistSchema = {
+          type: 'OBJECT',
+          properties: {
+            short_intro_bio: { type: 'STRING' },
+            full_press_bio: { type: 'STRING' },
+            key_highlights: { type: 'ARRAY', items: { type: 'STRING' } },
+            pitch_subject: { type: 'STRING' },
+            pitch_email_body: { type: 'STRING' },
+            rollout_phases: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  phase_title: { type: 'STRING' },
+                  action_plan: { type: 'STRING' }
+                },
+                required: ['phase_title', 'action_plan']
+              }
+            }
+          },
+          required: ['short_intro_bio', 'full_press_bio', 'key_highlights', 'pitch_subject', 'pitch_email_body', 'rollout_phases']
+        };
+
+        try {
+          const aiRes = await callGeminiStructured(
+            `Create a South African Artist EPK Bio, Promoter/Radio Pitch Email, and 14-Day Release Rollout Plan for ${data.stageName} (${data.genre}, ${data.role}, ${data.city}). Contact: ${data.contact}. Socials: ${data.socials}. Highlights: ${data.careerHighlights}. Release: ${data.currentRelease}. Target: ${data.pitchTarget || 'SA promoters & radio'}.`,
+            'You are a South African music publicist and booking agent. Never invent fake awards or venues.',
+            artistSchema
+          );
+          renderArtistKit(data, aiRes);
+          setArtistStatus('success', 'Done! Switch between the 3 tabs on the right or click "Save EPK as PDF".');
+        } catch (err) {
+          renderArtistKit(data, {
+            short_intro_bio: `${data.city}-based ${data.role.toLowerCase()} ${data.stageName} delivers an authentic ${data.genre} sound built for South African stages and playlists.`,
+            full_press_bio: `Representing ${data.city}, ${data.stageName} is an independent ${data.genre} ${data.role.toLowerCase()} building momentum across South Africa.\n\nBacked by milestones including ${data.careerHighlights}, ${data.stageName} is currently spotlighting ${data.currentRelease}.`,
+            key_highlights: [`Genre: ${data.genre}`, `Base: ${data.city}`, data.careerHighlights],
+            pitch_subject: `Booking & Music Submission: ${data.stageName} (${data.genre} · ${data.city})`,
+            pitch_email_body: `Hi Team,\n\nI'm reaching out to share my official EPK and latest release (${data.currentRelease}) for booking and playlist consideration.\n\nBased in ${data.city}, my ${data.genre} sound has gained momentum through ${data.careerHighlights}.\n\nBookings: ${data.contact}\n\nKind regards,\n${data.stageName}`,
+            rollout_phases: [
+              { phase_title: 'Days 1–4: Studio / Performance Hook Teaser', action_plan: `Post 3 short vertical clips on TikTok & IG Reels featuring the strongest hook from ${data.currentRelease}.` },
+              { phase_title: 'Days 5–7: WhatsApp Broadcast & Local Seeding', action_plan: 'Send a voice note and preview snippet to your WhatsApp supporters and local DJs.' },
+              { phase_title: 'Days 8–10: Official Drop & Promoter Pitch', action_plan: `Update bio links and send your Gig/Radio Pitch email to ${data.pitchTarget || '10 target venues & compilers'}.` },
+              { phase_title: 'Days 11–14: Crowd Reaction & Recap', action_plan: 'Share live crowd reactions and behind-the-scenes stories.' }
+            ]
+          });
+          setArtistStatus('success', 'Your Artist EPK, Booking Pitch & 14-Day Rollout are ready on the right!');
+        } finally {
+          artistGenerateBtn.disabled = false;
+          artistGenerateBtnText.textContent = 'Generate EPK Bio, Gig Pitch & Rollout Plan';
+        }
+      });
+
+      document.getElementById('copy-artist-btn').addEventListener('click', () => {
+        const el = artistViews[activeArtistTab];
+        const box = document.createElement('textarea');
+        box.value = el ? el.innerText : '';
+        document.body.appendChild(box);
+        box.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(box);
+        const btn = document.getElementById('copy-artist-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Text'; }, 2000);
+      });
+
+      document.getElementById('print-artist-btn').addEventListener('click', () => {
+        document.getElementById('printable-artist-kit').classList.add('print-target-active');
+        document.getElementById('printable-cv-document').classList.remove('print-target-active');
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>
